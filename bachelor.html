@@ -519,7 +519,7 @@
       });
     });
   </script>
-  <script>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
   const form = document.querySelector('form[action*="formspree.io"]');
 
@@ -528,21 +528,19 @@ document.addEventListener('DOMContentLoaded', function () {
   form.addEventListener('submit', function () {
     const formData = new FormData(form);
 
-    fetch('https://n8n-abnw.srv1923378.hstgr.cloud/webhook/a4c8b491-d22d-4579-a31a-04885aa256ec', {
-      method: 'POST',
-      body: new URLSearchParams(formData)
-    })
-    .then(function () {
-      console.log('Lead sent to n8n successfully');
-    })
-    .catch(function (error) {
-      console.error('n8n webhook error:', error);
-    });
+    const n8nUrl =
+      'https://n8n-abnw.srv1923378.hstgr.cloud/webhook/a4c8b491-d22d-4579-a31a-04885aa256ec';
+
+    const body = new URLSearchParams();
+
+    for (const [key, value] of formData.entries()) {
+      body.append(key, value);
+    }
+
+    navigator.sendBeacon(n8nUrl, body);
   });
 });
 </script>
-      });
-    });
   </script>
 </body>
 </html>
