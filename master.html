@@ -538,26 +538,5 @@
       });
     });
   </script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const form = document.querySelector('form[action*="formspree.io"]');
-
-  if (!form) return;
-
-  form.addEventListener('submit', function () {
-    const formData = new FormData(form);
-    const body = new URLSearchParams();
-
-    for (const [key, value] of formData.entries()) {
-      body.append(key, value);
-    }
-
-    navigator.sendBeacon(
-      'https://n8n-abnw.srv1923378.hstgr.cloud/webhook/a4c8b491-d22d-4579-a31a-04885aa256ec',
-      body
-    );
-  });
-});
-</script>
 </body>
 </html>
